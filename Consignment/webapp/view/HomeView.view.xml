@@ -1,0 +1,289 @@
+<mvc:View controllerName="com.consignment.Consignment.controller.HomeView" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:layout="sap.ui.layout">
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="{i18n>Action Center - 2 Feb 2020}" showFooter="false" showNavButton="false" showHeader="true">
+					<content>
+					<VBox alignItems="Stretch" direction="Column" fitContainer="true" width="auto" height="auto" justifyContent="Start" renderType="Div"
+				visible="true" displayInline="false">
+						<items>
+						<layout:VerticalLayout width="auto" visible="true" class="sapUiResponsiveContentPadding">
+							<layout:content>
+								<ObjectListItem intro="" title="John F. Kennedy" icon="sap-icon://hr-approval" number="4" numberUnit="overdue" numberState="Warning"
+									type="Active" selected="false">
+									<attributes>
+										<ObjectAttribute text="Northern Beaches" active="false" visible="true"/>
+									</attributes>
+									<firstStatus/>
+									<secondStatus/>
+								</ObjectListItem>
+								<List mode="SingleSelectMaster" width="auto" headerText="Header" footerText="" backgroundDesign="Solid" showSeparators="All" growing="true"
+									growingThreshold="20" growingScrollToLoad="true" visible="true" itemPress="_onStandardListItemPress">
+									<infoToolbar>
+										<Toolbar width="100%" height="auto" design="Auto" visible="false" enabled="true">
+											<content>
+												<Label text="Label" design="Standard" width="100%" required="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+											</content>
+										</Toolbar>
+									</infoToolbar>
+									<headerToolbar>
+										<Toolbar enabled="false" visible="false" width="" design="Solid">
+											<content>
+												<SearchField placeholder="Search" showSearchButton="true" visible="true" width="100%"/>
+											</content>
+										</Toolbar>
+									</headerToolbar>
+									<items>
+										<StandardListItem icon="sap-icon://customer-order-entry" title="Customer Stock" description="" info="$1375" infoState="Error" type="Active"
+											selected="false" visible="true"/>
+										<StandardListItem icon="sap-icon://cart-full" title="Boot Stock" description="" info="$900" infoState="Warning" type="Active"
+											selected="false" visible="true"/>
+									</items>
+								</List>
+							</layout:content>
+						</layout:VerticalLayout>
+						<IconTabBar expandable="true" expanded="true" applyContentPadding="true" backgroundDesign="Solid" upperCase="false" visible="true"
+							selectedKey="Ok" class="sapUiResponsiveContentPadding">
+							<items>
+								<IconTabFilter icon="sap-icon://warning" iconColor="Default" text="Overdue" count="4" design="Vertical" showAll="false"
+									textDirection="Inherit" enabled="true" visible="true" iconDensityAware="false">
+									<content>
+										<Table id="sap_Worklist_Page_0-content-sap_m_IconTabBar-1-items-sap_m_IconTabFilter-1-content-build_simple_Table-1585216738911" width="auto"
+											noDataText="No data" mode="None" showSeparators="All" growing="true" growingThreshold="20" growingScrollToLoad="true"
+											class="sapUiResponsiveMargin" items="{path:'/CustomersSet', templateShareable:true}">
+											<infoToolbar>
+												<Toolbar width="100%" height="auto" design="Auto" visible="false" enabled="true">
+													<content>
+														<Label text="Label" design="Standard" width="100%" required="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</content>
+												</Toolbar>
+											</infoToolbar>
+											<headerToolbar>
+												<OverflowToolbar width="auto" height="auto" design="Transparent" visible="true" enabled="true">
+													<content>
+														<Title text="Items (3)" titleStyle="Auto" width="auto" textAlign="Begin" visible="false" wrapping="false"/>
+														<ToolbarSpacer width=""/>
+														<OverflowToolbarButton text="Sort" type="Transparent" icon="sap-icon://sort" iconFirst="true" width="auto" enabled="true" visible="true"
+															iconDensityAware="false"/>
+														<OverflowToolbarButton text="Filter" type="Transparent" icon="sap-icon://filter" iconFirst="true" width="auto" enabled="true" visible="true"
+															iconDensityAware="false"/>
+													</content>
+												</OverflowToolbar>
+											</headerToolbar>
+											<columns>
+												<Column width="auto" hAlign="Left" vAlign="Middle" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Customer" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="66px" hAlign="Left" vAlign="Middle" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Value" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Status" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Center" vAlign="Middle" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline"
+													mergeDuplicates="false">
+													<header>
+														<Text text="Item Count" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="66px" hAlign="Right" vAlign="Top" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Column Header" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="false"/>
+													</header>
+													<footer/>
+												</Column>
+											</columns>
+											<items>
+												<ColumnListItem type="Inactive">
+													<cells>
+														<ObjectIdentifier title="{Name}" text="" titleActive="false" visible="true" titlePress="_onObjectIdentifierTitlePress"/>
+														<ObjectNumber number="{Value}" unit="" emphasized="true" state="None"/>
+														<ObjectStatus title="" text="" state="{StatusIcon}" icon="sap-icon://alert" visible="true"/>
+														<Text text="{Item_Count}" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<Button text="Count" type="Default" iconFirst="false" width="auto" enabled="true" visible="true" tooltip="count" iconDensityAware="false"
+															press="_onButtonPress"/>
+													</cells>
+												</ColumnListItem>
+											</items>
+										</Table>
+									</content>
+								</IconTabFilter>
+								<IconTabFilter icon="sap-icon://activate" iconColor="Default" text="Open Counts" count="2" design="Vertical" showAll="false"
+									textDirection="Inherit" enabled="true" visible="true" iconDensityAware="false">
+									<content>
+										<Table id="sap_Worklist_Page_0-content-sap_m_IconTabBar-1-items-sap_m_IconTabFilter-1586828545113-content-build_simple_Table-1586829212587"
+											width="auto" noDataText="No data" mode="None" showSeparators="All" growing="true" growingThreshold="20" growingScrollToLoad="true"
+											class="sapUiResponsiveMargin" items="{path:'/CustomersSet', templateShareable:true}">
+											<infoToolbar>
+												<Toolbar width="100%" height="auto" design="Auto" visible="false" enabled="true">
+													<content>
+														<Label text="Label" design="Standard" width="100%" required="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</content>
+												</Toolbar>
+											</infoToolbar>
+											<headerToolbar>
+												<OverflowToolbar width="auto" height="auto" design="Transparent" visible="true" enabled="true">
+													<content>
+														<Title text="Items (3)" titleStyle="Auto" width="auto" textAlign="Begin" visible="false" wrapping="false"/>
+														<ToolbarSpacer width=""/>
+														<OverflowToolbarButton text="Sort" type="Transparent" icon="sap-icon://sort" iconFirst="true" width="auto" enabled="true" visible="true"
+															iconDensityAware="false"/>
+														<OverflowToolbarButton text="Filter" type="Transparent" icon="sap-icon://filter" iconFirst="true" width="auto" enabled="true" visible="true"
+															iconDensityAware="false"/>
+													</content>
+												</OverflowToolbar>
+											</headerToolbar>
+											<columns>
+												<Column width="auto" hAlign="Left" vAlign="Middle" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Customer" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Middle" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Value" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Status" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Item Count" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="66px" hAlign="Right" vAlign="Top" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Column Header" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="false"/>
+													</header>
+													<footer/>
+												</Column>
+											</columns>
+											<items>
+												<ColumnListItem type="Active">
+													<cells>
+														<ObjectIdentifier title="{Name}" text="" titleActive="false" visible="true" titlePress="_onObjectIdentifierTitlePress1"/>
+														<ObjectNumber number="{Value}" unit="" emphasized="true" state="None"/>
+														<ObjectStatus title="" text="" state="{StatusIcon}" icon="sap-icon://alert" visible="true"/>
+														<Text text="{Item_Count}" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<Button text="Count" type="Default" iconFirst="false" width="auto" enabled="true" visible="true" tooltip="count" iconDensityAware="false"
+															press="_onButtonPress1"/>
+													</cells>
+												</ColumnListItem>
+											</items>
+										</Table>
+									</content>
+								</IconTabFilter>
+								<IconTabFilter icon="" iconColor="Default" text="Stock" count="2" design="Vertical" showAll="false" textDirection="Inherit" enabled="true"
+									visible="false" iconDensityAware="false">
+									<content>
+										<Table width="auto" noDataText="No data" mode="None" showSeparators="All" growing="true" growingThreshold="20" growingScrollToLoad="true"
+											class="sapUiResponsiveMargin">
+											<infoToolbar/>
+											<headerToolbar>
+												<OverflowToolbar width="auto" height="auto" design="Transparent" visible="false" enabled="false">
+													<content>
+														<Text text="Work Items (" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<Text text="23" width="17px" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<Text text=")" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<ToolbarSpacer width=""/>
+														<SearchField placeholder="Search" showSearchButton="true" visible="true" width="auto"/>
+														<OverflowToolbarButton text="Sort" type="Transparent" icon="sap-icon://sort" iconFirst="true" width="auto" enabled="true" visible="true"
+															iconDensityAware="false"/>
+														<OverflowToolbarButton text="Group" type="Transparent" icon="sap-icon://group-2" iconFirst="true" width="auto" enabled="true" visible="true"
+															iconDensityAware="false"/>
+														<OverflowToolbarButton text="Settings" type="Transparent" icon="sap-icon://action-settings" iconFirst="true" width="auto" enabled="false"
+															visible="false" iconDensityAware="false"/>
+													</content>
+												</OverflowToolbar>
+											</headerToolbar>
+											<columns>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Document Number" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Company Code" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Desktop" demandPopin="false" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Document Type" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="false" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="User Name" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Desktop" demandPopin="false" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Posting Date" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+												<Column width="auto" hAlign="Right" vAlign="Top" minScreenWidth="Phone" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+													<header>
+														<Text text="Amount (Local Currency)" width="auto" maxLines="2" wrapping="true" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													</header>
+													<footer/>
+												</Column>
+											</columns>
+											<items>
+												<ColumnListItem type="Navigation">
+													<cells>
+														<Link text="27654398633567" textAlign="Begin" width="auto" target="_blank" wrapping="false" enabled="true" visible="true" emphasized="false"
+															subtle="false"/>
+														<Text text="SAP Germany (002)" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<Text text="Invoice Rejected" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<Link text="Paul Smith" textAlign="Begin" width="auto" target="_blank" wrapping="false" enabled="true" visible="true" emphasized="false"
+															subtle="false"/>
+														<Text text="01.01.2014" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+														<ObjectNumber number="2387.00" unit="EUR" emphasized="true" state="None"/>
+													</cells>
+												</ColumnListItem>
+											</items>
+										</Table>
+									</content>
+								</IconTabFilter>
+							</items>
+							<content/>
+						</IconTabBar>
+					</items>
+					<layoutData/>
+				</VBox>
+				</content>
+				<footer/>
+				<headerContent>
+					<OverflowToolbarButton text="Action" type="Default" icon="sap-icon://vertical-grip" iconFirst="true" width="auto" enabled="true"
+						visible="true" iconDensityAware="false" press="_onOverflowToolbarButtonPress"/>
+				</headerContent>
+				<subHeader/>
+				<customHeader/>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>
